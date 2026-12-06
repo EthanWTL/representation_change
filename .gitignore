@@ -1,0 +1,27 @@
+# code only: no caches, data, weights or rendered outputs
+__pycache__/
+*.pyc
+*.log
+.ipynb_checkpoints/
+outputs/
+data/
+
+# media / arrays / checkpoints
+*.mp4
+*.webm
+*.mkv
+*.gif
+*.png
+*.jpg
+*.jpeg
+*.exr
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.zip
+*.tar
+*.tar.gz

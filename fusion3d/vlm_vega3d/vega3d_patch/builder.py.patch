@@ -1,0 +1,23 @@
+diff --git a/src/qwen_vl/model/generative_encoders/builder.py b/src/qwen_vl/model/generative_encoders/builder.py
+index 157320c..731e0ae 100644
+--- a/src/qwen_vl/model/generative_encoders/builder.py
++++ b/src/qwen_vl/model/generative_encoders/builder.py
+@@ -16,6 +16,7 @@ TOWER_EMBED_DIMS = {
+     "wan_vace_online": 1536,
+     "wan_t2v_online": 1536,
+     "wan_online": 1536,
++    "wan_t2v_clip": 1536,
+     "sd21_online": 1280,
+     "sd2.1_online": 1280,
+     "diffusion_online": 1280,
+@@ -42,6 +43,10 @@ def _build_tower(config) -> nn.Module:
+         from .wan_vace_encoder import WanVaceOnlineEncoder
+         return WanVaceOnlineEncoder(config)
+ 
++    if tower_type == "wan_t2v_clip":  # interaction_aware: clip-mode Wan + merged LoRA
++        from .wan_clip_encoder import WanClipOnlineEncoder
++        return WanClipOnlineEncoder(config)
++
+     if tower_type in {"sd21_online", "sd2.1_online", "diffusion_online"}:
+         from .sd21_online_encoder import SD21OnlineEncoder
+         return SD21OnlineEncoder(config)
